@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Админка гаража</title>
+  <style>
+    body { font-family: system-ui; max-width: 1000px; margin: 2rem auto; padding: 0 1rem; }
+    button, select, input { font-size: 1rem; padding: .5rem .8rem; margin: .25rem 0; cursor: pointer; }
+    .row { margin: 1rem 0; }
+    .car-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px,1fr)); gap: 8px; }
+    .car-item { border: 2px solid #ddd; border-radius: 8px; padding: .6rem; cursor: pointer; }
+    .car-item.active { border-color: #2563eb; background: #eff6ff; }
+    .dropzone { border: 2px dashed #aaa; border-radius: 12px; padding: 2rem; text-align: center; color: #666; }
+    .dropzone.over { border-color: #2563eb; background: #eff6ff; }
+    .photos { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px,1fr)); gap: 8px; margin-top: 1rem; }
+    .photo { position: relative; border-radius: 8px; overflow: hidden; border: 1px solid #ddd; }
+    .photo img { width: 100%; height: 110px; object-fit: cover; display: block; }
+    .photo .tools { position: absolute; top: 4px; right: 4px; display: flex; gap: 4px; }
+    .photo .tools button { padding: 2px 6px; font-size: .8rem; background: #fff; border: 1px solid #ccc; border-radius: 4px; }
+    .photo .tools button.del { color: #dc2626; }
+    .photo .cover { position: absolute; left: 4px; top: 4px; background: #2563eb; color: #fff; font-size: .7rem; padding: 2px 6px; border-radius: 4px; }
+    #log { white-space: pre-wrap; background: #f3f3f3; padding: 1rem; border-radius: 8px; min-height: 2rem; margin-top: 1rem; font-family: monospace; }
+  </style>
+</head>
+<body>
+  <h1>🔧 Админка гаража</h1>
+
+  <div class="row">
+    <button id="pickDir">📁 Открыть папку проекта</button>
+    <span id="dirStatus">не выбрана</span>
+  </div>
+
+  <div class="row" id="carSelectRow" style="display:none">
+    <b>Выберите авто:</b>
+    <div class="car-list" id="carList"></div>
+  </div>
+
+  <div id="uploadArea" style="display:none">
+    <h2 id="carTitle"></h2>
+
+    <div class="row">
+      <div class="dropzone" id="dropzone">
+        Перетащите фото сюда<br>или <label>выберите файлы<input type="file" id="photoInput" accept="image/*" multiple hidden></label>
+      </div>
+    </div>
+
+    <div class="photos" id="photoGrid"></div>
+  </div>
+
+  <div id="log"></div>
+
+  <script src="admin.js"></script>
+</body>
+</html>

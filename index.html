@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Колин Гараж</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>🚗 Колин Гараж</h1>
+    <p class="subtitle">История моих автомобилей</p>
+  </header>
+
+  <section id="stats" class="stats"></section>
+
+  <section class="filters">
+    <select id="fBrand"><option value="">Все марки</option></select>
+    <select id="fTrans"><option value="">Все трансмиссии</option></select>
+    <select id="fBody"><option value="">Все кузова</option></select>
+    <select id="fStatus">
+      <option value="">Все статусы</option>
+      <option value="в гараже">В гараже</option>
+      <option value="продан">Продан</option>
+      <option value="передан">Передан</option>
+    </select>
+    <button id="reset">Сбросить</button>
+  </section>
+
+  <section id="cars" class="cars"></section>
+
+  <section id="charts">
+    <h2>📊 Статистика</h2>
+    <div class="charts-grid">
+      <div><canvas id="chartBrands"></canvas></div>
+      <div><canvas id="chartTrans"></canvas></div>
+      <div><canvas id="chartYears"></canvas></div>
+      <div><canvas id="chartBody"></canvas></div>
+    </div>
+  </section>
+
+  <!-- модальное окно авто -->
+  <div id="modal" class="modal hidden">
+    <div class="modal-content">
+      <button class="close" id="closeModal">✕</button>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- светбокс -->
+  <div id="lightbox" class="lightbox hidden">
+    <button class="lb-close" id="lbClose">✕</button>
+    <button class="lb-prev" id="lbPrev">‹</button>
+    <img id="lbImg" src="">
+    <button class="lb-next" id="lbNext">›</button>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
